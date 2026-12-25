@@ -79,7 +79,8 @@ def parse_args(argv):
 def main():
     apply_changes = "--apply" in sys.argv
     TAG_NAME, TAG_SLUG, SLUGS = parse_args(sys.argv)
-    env = load_env(os.path.expanduser("~/Documents/GitHub/bwf-source/.env"))
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    env = load_env(os.path.join(repo_root, ".env"))
     key = env.get("GHOST_ADMIN_API_KEY", "")
     base = env.get("GHOST_API_URL", "").rstrip("/")
     if not key or ":" not in key:
