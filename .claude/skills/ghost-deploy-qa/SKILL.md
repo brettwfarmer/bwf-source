@@ -17,19 +17,21 @@ git checkout -b update-source-<version>
 git merge upstream/main                 # confirm upstream default branch name first
 ```
 
-Conflicts should ONLY appear in `home.hbs`, `package.json`, and `README.md`:
+Conflicts should ONLY appear in `home.hbs`, `header-content.hbs`, `package.json`, and `README.md`:
+- `header-content.hbs`: keep the role line block under the Landing headline.
 - `home.hbs`: keep the `{{> "components/series-nav"}}` include line.
 - `package.json`: keep name `bwf-source`; bump the version.
 - `README.md`: resolve as ours. This fork replaces Source's README wholesale, so upstream README edits conflict by design and are always discarded.
 
 If any other file conflicts, the fork has drifted; stop and report before resolving.
 
-After merge, diff-check the three-file discipline. The rule governs theme files
+After merge, diff-check the four-file discipline. The rule governs theme files
 (what ships in the zip); repo metadata Ghost never sees is excluded:
 
 ```bash
 git diff upstream/main --stat -- . ':!CLAUDE.md' ':!README.md' ':!.gitignore' ':!.claude' ':!ghost-admin'
-# should show only: home.hbs, package.json, partials/components/series-nav.hbs
+# should show only: home.hbs, package.json, partials/components/series-nav.hbs,
+# partials/components/header-content.hbs
 ```
 
 ## 2. Validate
@@ -51,7 +53,7 @@ grep -rn "Real Talk. Real Strategy\|Down to the Hardware" . | grep -v node_modul
 
 The hex gate must also catch `rgb()`/`rgba()` spellings. A literal
 `FFFFFF|000000` grep silently passes `rgba(255,255,255,0.15)`, which is still
-pure white and still violates the hard rule. Anything in the three-file diff or
+pure white and still violates the hard rule. Anything in the four-file diff or
 new files must be clean.
 
 **Resolved 2026-08-30 (Phase B):** the former `rgba(255,255,255,0.15)`

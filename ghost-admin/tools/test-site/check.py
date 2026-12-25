@@ -31,6 +31,7 @@ cards = re.findall(r'class="bwf-series-card"[^>]*href="([^"]+)"', home)
 check(cards == [f"/{s}/" for s in SERIES], f"home shows the six series cards once, in order ({len(cards)} found)")
 check(len(re.findall(r'<section class="bwf-series-nav\b', home)) == 1 and "sn.className" not in home, "old injected series row is absent")
 check("Grounded certainty for digital transformation leaders." in home, "tagline is on the home page")
+check(re.search(r'<p class="bwf-role-line">[^<]+</p>', home), "role line is under the headline")
 check('property="og:image"' in home, "home page has a sharing image")
 
 for s in SERIES:

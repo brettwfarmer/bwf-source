@@ -4,15 +4,16 @@ This repository is the production theme for **brettwfarmer.com**, a Ghost Pro pu
 
 ## What this fork is
 
-Only three files are intended to differ from stock Source:
+Only four files are intended to differ from stock Source:
 
 1. `partials/components/series-nav.hbs` — NEW. A server-rendered "Explore the Series" card row. It deliberately replaces a legacy Code Injection JS row that could break silently.
 2. `home.hbs` — ONE added line including the partial, between the CTA and the main post list: `{{> "components/series-nav"}}`
-3. `package.json` — name `bwf-source`, version, description.
+3. `package.json` — name `bwf-source`, version, description, and the `role_line` setting.
+4. `partials/components/header-content.hbs` — ONE added block that prints `role_line` under the Landing headline. (Brett approved this fourth file, 2026-12-25.)
 
-If you find yourself changing a fourth file, stop and justify it. The default answer is no.
+If you find yourself changing a fifth file, stop and justify it. The default answer is no.
 
-This three-file rule governs **theme files** — everything that ships in the release zip. Repo-level metadata that Ghost never sees (`CLAUDE.md`, `README.md`, `.gitignore`, `.claude/`, `ghost-admin/`) sits outside it. Verify the theme diff with:
+This four-file rule governs **theme files** — everything that ships in the release zip. Repo-level metadata that Ghost never sees (`CLAUDE.md`, `README.md`, `.gitignore`, `.claude/`, `ghost-admin/`) sits outside it. Verify the theme diff with:
 
 ```bash
 git diff upstream/main --stat -- . ':!CLAUDE.md' ':!README.md' ':!.gitignore' ':!.claude' ':!ghost-admin'
@@ -45,8 +46,8 @@ git diff upstream/main --stat -- . ':!CLAUDE.md' ':!README.md' ':!.gitignore' ':
 - US English spelling everywhere.
 - **Every code change goes through a pull request.** Branch, commit, push, open the PR, never push to `main` directly. (Brett, 2026-12-25; replaces the earlier rule against pushing.)
 - **Minor PRs: merge and close them yourself** once every check passes. Minor means repo docs, reference copies, tooling, or a fix that restores something Brett already approved.
-- **Major PRs: leave open and ask Brett.** Major means a visible change he has not approved (design, copy, layout), a theme file beyond the three, any change to a public address, an upstream sync that conflicts outside `package.json` and `README.md` or moves to a new minor version, a failing check, or anything you are unsure about.
+- **Major PRs: leave open and ask Brett.** Major means a visible change he has not approved (design, copy, layout), a theme file beyond the four, any change to a public address, an upstream sync that conflicts outside `package.json` and `README.md` or moves to a new minor version, a failing check, or anything you are unsure about.
 - Merge upstream syncs with a merge commit, never a squash, or the next sync will conflict.
 - **The live Ghost site is changed only by Brett in Ghost Admin,** after he has reviewed the test site. A merged PR does not change it. Never use an Admin API key against the live site for launch work.
-- When syncing upstream, conflicts should only ever appear in `home.hbs`, `package.json`, and `README.md`. Keep the series-nav include line; keep the `bwf-source` name; bump version; resolve `README.md` as ours (this fork's README replaces Source's, so upstream README edits conflict by design and are always discarded).
+- When syncing upstream, conflicts should only ever appear in `home.hbs`, `header-content.hbs`, `package.json`, and `README.md`. Keep the series-nav include line and the role line block; keep the `bwf-source` name; bump version; resolve `README.md` as ours (this fork's README replaces Source's, so upstream README edits conflict by design and are always discarded).
 - Anything you cannot verify from this repo, the live site, or Brett directly gets flagged as unverified, not assumed.
