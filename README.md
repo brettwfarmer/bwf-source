@@ -2,15 +2,16 @@
 
 The production Ghost theme for **[brettwfarmer.com](https://brettwfarmer.com)**.
 
-This is a **light fork of [Ghost Source](https://github.com/TryGhost/Source)**, forked at Source **v1.7.0**. The point of the fork is that its diff from upstream stays tiny, so upstream Source releases merge cheaply. Exactly three files differ from stock:
+This is a **light fork of [Ghost Source](https://github.com/TryGhost/Source)**, forked at Source **v1.7.0**. The point of the fork is that its diff from upstream stays tiny, so upstream Source releases merge cheaply. Exactly four files differ from stock:
 
 | File | Change |
 | --- | --- |
 | `partials/components/series-nav.hbs` | **New.** Server-rendered "Explore the Series" card row, replacing a legacy Code Injection JS row. |
 | `home.hbs` | One added include: `{{> "components/series-nav"}}`, between the CTA and the post list. |
-| `package.json` | Theme identity — name, version, description. |
+| `partials/components/header-content.hbs` | One added block: the role line under the Landing headline. |
+| `package.json` | Theme identity (name, version, description) and the `role_line` setting. |
 
-If a change would touch a fourth file, stop and justify it. The default answer is no.
+If a change would touch a fifth file, stop and justify it. The default answer is no.
 
 ## Read this before changing anything
 

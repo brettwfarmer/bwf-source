@@ -443,15 +443,16 @@ a { color: var(--color-accent-primary); }
 @media (max-width: 600px) { .bwf-series-nav .bwf-series-grid { grid-template-columns: 1fr; gap: 14px; } }
 .bwf-series-nav .bwf-series-card-desc { text-wrap: balance; }
 
-/* Role line under the home page headline (text: Ghost Admin, theme settings). */
+/* Role line under the home page headline (text: Ghost Admin, theme settings).
+   Source puts 48px between header items; the negative margin halves it here. */
 .bwf-role-line {
   max-width: 640px;
-  margin: 20px auto 0;
+  margin: -24px auto 0;
   font-family: var(--gh-font-body);
   font-size: 2rem;
   line-height: 1.45;
   text-wrap: balance;
   color: var(--color-text-secondary);
 }
-@media (max-width: 767px) { .bwf-role-line { font-size: 1.7rem; margin-top: 14px; } }
+@media (max-width: 767px) { .bwf-role-line { font-size: 1.7rem; margin-top: -28px; } }
 </style>
