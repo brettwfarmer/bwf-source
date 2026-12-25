@@ -204,6 +204,33 @@ a { color: var(--color-accent-primary); }
   outline-offset: 2px;
 }
 
+/* Source hard-codes pure white in three .has-light-text rules that no token can
+   reach, and each outranks the plain-class rules above. Mirroring Source's own
+   selectors gives equal specificity, and this block loads later, so the brand
+   values win. Without these the subscribe field's typed text and placeholder
+   and the article Share button all render pure white. */
+.has-light-text .gh-form-input,
+.gh-footer.has-accent-color .gh-form-input {
+  color: var(--color-text-primary);
+}
+.has-light-text .gh-form-input::placeholder,
+.has-light-text button.gh-form-input,
+.gh-footer.has-accent-color .gh-form-input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+.has-light-text .gh-form:hover,
+.gh-footer.has-accent-color .gh-form:hover {
+  background-color: var(--color-surface-elevated);
+}
+.has-light-text .gh-button-share {
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+.has-light-text .gh-button-share:hover {
+  border-color: var(--color-text-muted);
+}
+
 /* CTA and footer signup blocks. */
 .gh-cta-inner {
   background-color: var(--color-surface);
