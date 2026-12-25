@@ -22,7 +22,7 @@ If a change would touch a fourth file, stop and justify it. The default answer i
 
 ## Layout
 
-- `ghost-admin/` — reference copies of what is applied **by hand** in Ghost Admin: `code-injection-head.html` (Site header) and `routes.yaml` (Settings → Labs). These are not theme files and are not shipped in the release zip.
+- `ghost-admin/` — reference copies of what is applied **by hand** in Ghost Admin: `code-injection-head-3.0.html` (Site header) and `routes.yaml` (Settings → Labs). These are not theme files and are not shipped in the release zip.
 - `.claude/skills/` — `bwf-brand-system` (brand tokens, typography, series accent mapping) and `ghost-deploy-qa` (upstream sync, build, staging, QA, cutover runbook). Read the relevant one before any visual or release work.
 - `MAINTENANCE.md` — the original fork-maintenance procedure, superseded by the deploy skill and kept for history. **Not currently present in this repo.**
 

@@ -31,6 +31,9 @@ git diff upstream/main --stat -- . ':!CLAUDE.md' ':!README.md' ':!.gitignore' ':
 
 ## Where the knowledge lives
 
+- **Type and card styling follow Brand System 3.0** (Brett, 2026-12-25): Barlow ExtraBold headlines, IBM Plex Sans body, IBM Plex Mono labels, Newsreader for the logo and the italic article subhead. This overrides the typography in the older documents below. The dark palette and series accents are unchanged.
+- `ghost-admin/tools/test-site/` — builds the release file and runs the whole site locally with imported content, then checks it. Use it before any release.
+
 - `.claude/skills/bwf-brand-system/` — the full brand token system, typography, series accent mapping, and visual rules. Read it before touching anything visual. The authority it distills is **v1.1.1 (July 2026)**, which is Markdown despite its `.docx` name; the valid `.docx` on the Desktop is the older v1.1.
 - `BWF_BRAND_RECONCILIATION.md` — where this repo and the authority document disagree, and the six open decisions that follow. Read it before citing the brand system as settled.
 - `.claude/skills/ghost-deploy-qa/` — the upstream-sync, build, staging, QA, and cutover runbook. Read it before any release work.
@@ -40,6 +43,10 @@ git diff upstream/main --stat -- . ':!CLAUDE.md' ':!README.md' ':!.gitignore' ':
 ## Working conventions
 
 - US English spelling everywhere.
-- Do not push, open PRs, or touch the live Ghost site without an explicit go-ahead from Brett. Stop at review checkpoints.
+- **Every code change goes through a pull request.** Branch, commit, push, open the PR, never push to `main` directly. (Brett, 2026-12-25; replaces the earlier rule against pushing.)
+- **Minor PRs: merge and close them yourself** once every check passes. Minor means repo docs, reference copies, tooling, or a fix that restores something Brett already approved.
+- **Major PRs: leave open and ask Brett.** Major means a visible change he has not approved (design, copy, layout), a theme file beyond the three, any change to a public address, an upstream sync that conflicts outside `package.json` and `README.md` or moves to a new minor version, a failing check, or anything you are unsure about.
+- Merge upstream syncs with a merge commit, never a squash, or the next sync will conflict.
+- **The live Ghost site is changed only by Brett in Ghost Admin,** after he has reviewed the test site. A merged PR does not change it. Never use an Admin API key against the live site for launch work.
 - When syncing upstream, conflicts should only ever appear in `home.hbs`, `package.json`, and `README.md`. Keep the series-nav include line; keep the `bwf-source` name; bump version; resolve `README.md` as ours (this fork's README replaces Source's, so upstream README edits conflict by design and are always discarded).
 - Anything you cannot verify from this repo, the live site, or Brett directly gets flagged as unverified, not assumed.
