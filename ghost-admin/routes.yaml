@@ -37,31 +37,42 @@
 # Watch for: internal tags (slug prefixed `hash-`), and slugs Ghost auto-generated
 # with a numeric suffix (`-2`) from an earlier duplicate tag name.
 
+# SERIES PAGE HEADING (2026-12-25): each channel loads its tag as `data` and uses
+# the tag template, so the page opens with the series name and description. With
+# `template: index` alone it opened on a bare "Latest" list with no series name.
+# Side effect of `data`: Ghost redirects /tag/{slug}/ to the series URL.
+
 routes:
   /operational-learning/:                 # VERIFIED 2026-08-30 via Content API (10 posts)
     controller: channel
     filter: tag:operational-learning
-    template: index
+    data: tag.operational-learning
+    template: tag
   /data-done-right/:                      # VERIFIED 2026-08-30 via Content API (7 posts)
     controller: channel
     filter: tag:data-done-right
-    template: index
+    data: tag.data-done-right
+    template: tag
   /across-the-divide/:                    # VERIFIED 2026-08-30 via Content API (10 posts)
     controller: channel
     filter: tag:across-the-divide
-    template: index
+    data: tag.across-the-divide
+    template: tag
   /real-talk-to-real-results/:            # VERIFIED 2026-08-30 via Content API (5 posts)
     controller: channel
     filter: tag:real-talk-to-real-results
-    template: index
+    data: tag.real-talk-to-real-results
+    template: tag
   /architecture-that-persuades/:          # VERIFIED 2026-08-30 via Content API (4 posts)
     controller: channel
     filter: tag:architecture-that-persuades
-    template: index
+    data: tag.architecture-that-persuades
+    template: tag
   /who-pays-for-clarity/:                 # VERIFIED 2026-08-31 via Content API (3 posts)
     controller: channel
     filter: tag:who-pays-for-clarity
-    template: index
+    data: tag.who-pays-for-clarity
+    template: tag
 
 collections:
   /:
