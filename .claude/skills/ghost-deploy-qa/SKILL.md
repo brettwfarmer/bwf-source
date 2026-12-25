@@ -5,6 +5,8 @@ description: The release runbook for the bwf-source Ghost theme — upstream syn
 
 # bwf-source Deploy and QA Runbook
 
+**Test site first (2026-12-25).** `ghost-admin/tools/test-site/start.sh <content export>` builds the release file, runs it in a local Ghost with the real content, and runs the automated checks. Brett reviews that before launch. Pull request and merge rules are in `CLAUDE.md`.
+
 The site is on **Ghost Pro** (managed hosting; no server access, no separate staging site). Staging is done with Ghost's **upload-without-activate + preview** flow. The live theme stays active until explicit activation, and the previously active theme remains installed as the instant rollback.
 
 ## 1. Sync against upstream Source
@@ -70,7 +72,7 @@ The zip must NOT contain: node_modules, .git, .claude, ghost-admin, routes.yaml,
 
 1. Ghost Admin > Settings > Design & branding > Change theme > Upload theme. Upload the zip. **Do not activate.**
 2. Use the preview link on the uploaded theme to review before activation.
-3. Code Injection (Settings > Code injection): apply/verify the head block from `ghost-admin/code-injection-head.html`. This can be applied before cutover; it is token- and font-scoped and safe under the old theme only if reviewed for selector collisions first. Default: apply at cutover.
+3. Code Injection (Settings > Code injection): apply/verify the head block from `ghost-admin/code-injection-head-3.0.html`. This can be applied before cutover; it is token- and font-scoped and safe under the old theme only if reviewed for selector collisions first. Default: apply at cutover.
 4. routes.yaml (Settings > Labs > Upload routes file): apply `ghost-admin/routes.yaml` at cutover. Channel routes only; never collections.
 
 ## 5. Pre-cutover QA checklist (run against preview)
@@ -78,7 +80,7 @@ The zip must NOT contain: node_modules, .git, .claude, ghost-admin, routes.yaml,
 - [ ] Homepage renders: header, CTA, series-nav row, post feed, footer.
 - [ ] Series-nav row shows the six-card set with correct series accents; the two arc cards render (their tags now hold 3+ posts) and the gate logic is still present in the partial.
 - [ ] No placeholder copy anywhere in the row.
-- [ ] Newsreader on headings, DM Sans on body (inspect computed styles).
+- [ ] Barlow on headings, IBM Plex Sans on body, IBM Plex Mono on labels (inspect computed styles).
 - [ ] Token colors applied: bg #040A1C, surface #0D1220, text #E8E6E0; links steel.
 - [ ] No teal #4A8A7A anywhere (inspect series cards especially, the Solo-era Across the Divide card was teal).
 - [ ] Footer contains no retired tagline ("Real Talk. Real Strategy. Real Results.").

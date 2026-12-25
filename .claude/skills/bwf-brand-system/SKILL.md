@@ -1,6 +1,6 @@
 ---
 name: bwf-brand-system
-description: The Brett W. Farmer brand system (v1.1) for brettwfarmer.com — color tokens, typography, series accent mapping, retired elements, and visual rules. Use this skill for ANY work that touches visual presentation on the site or theme: CSS, Code Injection, the series-nav partial, card styling, fonts, OG/social meta, images, favicons, or accessibility checks. Also use it when validating that a change contains no retired brand elements. If a hex value, font name, or accent choice is about to be written, consult this skill first rather than guessing.
+description: The Brett W. Farmer brand system (v1.1 palette, 3.0 type) for brettwfarmer.com — color tokens, typography, series accent mapping, retired elements, and visual rules. Use this skill for ANY work that touches visual presentation on the site or theme: CSS, Code Injection, the series-nav partial, card styling, fonts, OG/social meta, images, favicons, or accessibility checks. Also use it when validating that a change contains no retired brand elements. If a hex value, font name, or accent choice is about to be written, consult this skill first rather than guessing.
 ---
 
 # BWF Brand System v1.1.1 (locked)
@@ -78,8 +78,13 @@ just under the 4.5:1 floor §4.5 states for accents. It passes WCAG as large tex
 
 ## Typography
 
-- **Headlines:** Newsreader (serif). In Source, inject via `--gh-font-heading`.
-- **Body:** DM Sans. In Source, inject via `--gh-font-body`.
+*Brand System 3.0 type, ruled for the website by Brett on 2026-12-25. Replaces Newsreader headlines over DM Sans.*
+
+- **Headlines, card names, pull quotes:** Barlow ExtraBold (800), regular width. Inject via `--gh-font-heading`.
+- **Body, navigation, buttons:** IBM Plex Sans. Inject via `--gh-font-body`.
+- **Labels, dates, section labels:** IBM Plex Mono.
+- **Newsreader:** the logo artwork and the italic article subhead only.
+- **Series cards:** a thin border with a short ground line in the series color; no side stripe.
 - Source's native typography settings cannot supply these fonts; 100% of font implementation lives in Code Injection. Load via Google Fonts (or self-host) in the head injection.
 
 ## Hard visual rules

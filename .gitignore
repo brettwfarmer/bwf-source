@@ -34,3 +34,4 @@ changelog.md.bk
 .env
 .env.local
 .env.*.local
+__pycache__/
