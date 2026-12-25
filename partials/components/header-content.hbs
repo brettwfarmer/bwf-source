@@ -75,6 +75,8 @@
         {{!-- Landing layout --}}
         {{#match headerStyle "Landing"}}
             <h1 class="gh-header-title is-title">{{#if @custom.header_text}}{{@custom.header_text}}{{else}}{{@site.description}}{{/if}}</h1>
+            {{!-- BWF: role line under the headline (light-fork addition) --}}
+            {{#if @custom.role_line}}<p class="bwf-role-line">{{@custom.role_line}}</p>{{/if}}
             {{> "email-subscription" email_field_id="header-email"}}
         {{/match}}
 

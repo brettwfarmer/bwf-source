@@ -2,7 +2,7 @@
     "name": "bwf-source",
     "description": "Brett W. Farmer publication theme. Light fork of Ghost Source v1.7.7 with a server-rendered series-nav row. Brand tokens and fonts are set via Code Injection.",
     "demo": "https://source.ghost.io",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "engines": {
         "ghost": ">=5.0.0",
         "node": ">=22.12.0"
@@ -153,6 +153,13 @@
                 "group": "homepage",
                 "description": "Defaults to site description when empty",
                 "visibility": "header_style:[Landing, Search]"
+            },
+            "role_line": {
+                "type": "text",
+                "default": "I lead enterprise data, integration, analytics, and AI as one portfolio.",
+                "group": "homepage",
+                "description": "One line under the homepage headline. Leave empty to hide it",
+                "visibility": "header_style:Landing"
             },
             "background_image": {
                 "type": "boolean",
