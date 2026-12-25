@@ -72,6 +72,23 @@
   --color-darker-gray: var(--color-text-primary);
 }
 
+/* Source redeclares five of its own tokens inside a higher-specificity block
+   (:root.has-light-text, which Source sets on every dark background). Those
+   declarations outrank the :root map above, so the brand values were being
+   silently discarded and the tokens resolved to pure white: card bylines and
+   dates rendered rgba(255,255,255,0.64) and every divider rgba(255,255,255,0.15).
+   Both are barred by the hard rule against pure white. Repeating Source's own
+   selector here restores the locked brand values. Values are unchanged brand
+   tokens; nothing new is introduced. */
+:root.has-light-text,
+:is(.gh-navigation, .gh-footer).has-accent-color {
+  --color-darker-gray: var(--color-text-primary);
+  --color-secondary-text: var(--color-text-secondary);
+  --color-border: #4A4D52;
+  --color-dark-border: var(--color-text-muted);
+  --color-lighter-gray: var(--color-structure);
+}
+
 /* Font hooks. Doubled selector is a specificity guard against Ghost's own
    --gh-font-* declaration, which is generated from the theme's title_font /
    body_font settings and cannot offer Newsreader. */
