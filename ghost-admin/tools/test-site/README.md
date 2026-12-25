@@ -9,6 +9,7 @@ Runs the release build of this theme in a private Ghost at http://localhost:2368
 
 - **Needs:** Node 22.24+, Python 3, git, zip. On a Mac, Xcode command line tools if the database driver has to be compiled.
 - **The export** comes from Ghost Admin (import/export under Settings; confirm the name on screen). It contains drafts and staff email addresses, so keep it out of this repository.
+- **Launch files:** the release zip and `site-header-styles.html` (the styles with working notes removed, because page source is public) are written to `~/bwf-test-site`.
 - **It uses the last commit,** not unsaved work.
 - **It cannot change the live site.** The scripts only talk to localhost. Images load from the live site, because exports do not include them.
 - **Not covered:** real signup email, payments, and the live account's own settings.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Load content, theme, routes, styles, and settings into the local test site.
 Applies the same things launch applies by hand in Ghost Admin."""
-import argparse, json, pathlib
+import argparse, pathlib, re
 from api import Ghost, EMAIL, PASSWORD
 
 ADMIN = pathlib.Path(__file__).resolve().parents[2]
@@ -37,12 +37,17 @@ name = g.upload("themes/upload/", "file", pathlib.Path(a.zip).name,
                 pathlib.Path(a.zip).read_bytes(), "application/zip")["themes"][0]["name"]
 g.call("PUT", f"themes/{name}/activate/")
 g.upload("settings/routes/yaml/", "routes", "routes.yaml", (ADMIN / "routes.yaml").read_bytes(), "application/x-yaml")
+# The reference copy carries working notes. Page source is public, so what gets
+# applied (here and at launch) is the same file with every comment removed.
+styles = re.sub(r"<!--.*?-->|/\*.*?\*/", "", (ADMIN / "code-injection-head-3.0.html").read_text(), flags=re.S)
+styles = re.sub(r"\n\s*\n+", "\n", styles).strip() + "\n"
+pathlib.Path(a.zip).with_name("site-header-styles.html").write_text(styles)
 img = {k: g.upload("images/upload/", "file", f, (ADMIN / "brand" / f).read_bytes(), "image/png")["images"][0]["url"]
        for k, f in (("logo", "bwf-logo-on-navy-1600.png"), ("icon", "bwf-icon-navy-512.png"))}
 g.call("PUT", "settings/", {"settings": [
     {"key": "logo", "value": img["logo"]}, {"key": "icon", "value": img["icon"]},
     {"key": "accent_color", "value": "#7EB3CC"}, {"key": "description", "value": TAGLINE},
-    {"key": "codeinjection_head", "value": (ADMIN / "code-injection-head-3.0.html").read_text()},
+    {"key": "codeinjection_head", "value": styles},
     {"key": "codeinjection_foot", "value": ""}]})
 cs = g.call("GET", "custom_theme_settings/")["custom_theme_settings"]
 for c in cs:

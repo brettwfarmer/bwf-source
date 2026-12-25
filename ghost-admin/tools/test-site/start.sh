@@ -77,4 +77,6 @@ python3 "$HERE/configure.py" --port "$PORT" --zip "$ZIP" ${EXPORT:+--export "$EX
 python3 "$HERE/check.py" --port "$PORT"
 echo
 echo "Test site: http://localhost:$PORT/"
-echo "Release file: $ZIP"
+echo "Launch files: $ZIP"
+echo "              $DIR/site-header-styles.html"
+echo "              $REPO/ghost-admin/routes.yaml"
