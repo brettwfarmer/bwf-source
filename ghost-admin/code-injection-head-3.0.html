@@ -499,4 +499,19 @@ a { color: var(--color-accent-primary); }
   color: var(--color-text-secondary);
 }
 @media (max-width: 767px) { .bwf-role-line { font-size: 1.7rem; margin-top: -28px; } }
+
+/* Long pull quotes on phones (Brett, 2026-12-25, decision B). At 2.2rem the
+   longest quotes in the archive run 12 lines of extra bold, about 43 percent of
+   a 390x844 screen. Stepping down under 480px shortens them without changing
+   weight, color, or the rule lines above and below. */
+@media (max-width: 480px) { .gh-content blockquote { font-size: 1.8rem; } }
+
+/* Keyboard focus on the header Search and Menu buttons (Brett, 2026-12-25,
+   decision D). Source leaves .gh-icon-button with no visible focus indicator,
+   which fails WCAG 2.4.7; the brand system sets AA as the floor. Same ring this
+   file already gives .gh-form and the series cards use. */
+.gh-icon-button:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
 </style>
