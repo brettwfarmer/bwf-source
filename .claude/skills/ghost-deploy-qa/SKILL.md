@@ -80,7 +80,7 @@ The zip must NOT contain: node_modules, .git, .claude, ghost-admin, routes.yaml,
 ## 5. Pre-cutover QA checklist (run against preview)
 
 - [ ] Homepage renders: header, CTA, series-nav row, post feed, footer.
-- [ ] Series-nav row shows the six-card set with correct series accents; the two arc cards render (their tags now hold 3+ posts) and the gate logic is still present in the partial.
+- [ ] Series-nav row shows the seven-card set with correct series accents; the two arc cards render (their tags now hold 3+ posts) and the gate logic is still present in the partial.
 - [ ] No placeholder copy anywhere in the row.
 - [ ] Barlow on headings, IBM Plex Sans on body, IBM Plex Mono on labels (inspect computed styles).
 - [ ] Token colors applied: bg #040A1C, surface #0D1220, text #E8E6E0; links steel.

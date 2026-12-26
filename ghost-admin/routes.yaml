@@ -19,7 +19,7 @@
 #   2. TAG SLUG    (the `tag:xxx` in `filter`) - MUST match the tag's actual slug
 #      in Ghost exactly. This is the value that is UNVERIFIED.
 #
-# They are currently identical for all six entries, which is clean but incidental.
+# They are currently identical for all seven entries, which is clean but incidental.
 # If a real slug differs, prefer correcting the FILTER and leaving the route path
 # alone - the path is a published URL choice, the slug is ground truth.
 #
@@ -29,7 +29,7 @@
 #                                   and the arc card silently never renders.
 #
 # SAME VALUES LIVE IN THE THEME. `partials/components/series-nav.hbs` hardcodes
-# all six route paths (as `href`) and the two arc tag slugs (in `{{#get}}`
+# all seven route paths (as `href`) and the two arc tag slugs (in `{{#get}}`
 # filters). Any correction here MUST be mirrored there in the same change, or the
 # card links and the routes will disagree.
 #
@@ -72,6 +72,11 @@ routes:
     controller: channel
     filter: tag:who-pays-for-clarity
     data: tag.who-pays-for-clarity
+    template: tag
+  /decision-system/:                      # VERIFIED 2026-12-26 on the live tag page (10 posts)
+    controller: channel
+    filter: tag:decision-system
+    data: tag.decision-system
     template: tag
 
 collections:

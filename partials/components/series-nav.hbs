@@ -1,7 +1,7 @@
 {{!--
     BWF Series Navigation ("Explore the Series")
     Server-rendered replacement for the legacy Code Injection JS row.
-    - Always-on cards (1-4) are static markup.
+    - Always-on cards (1-4 and 7) are static markup.
     - Arc cards (5-6) are gated: each renders only once its tag holds >= 3
       published posts, so the homepage never links to a near-empty archive.
     - Accent color is passed per-card via the inline --bwf-accent custom property,
@@ -58,6 +58,12 @@
                 </a>
                 {{/if}}
             {{/get}}
+
+            {{!-- 7. A Decision System That Holds (amber) - finished series, so no gate --}}
+            <a class="bwf-series-card" style="--bwf-accent: #D4943A;" href="/decision-system/">
+                <span class="bwf-series-card-name">A Decision System That Holds</span>
+                <span class="bwf-series-card-desc">How an agreed decision survives its first hard week.</span>
+            </a>
 
         </div>
     </div>

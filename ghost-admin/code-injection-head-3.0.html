@@ -496,7 +496,7 @@ a { color: var(--color-accent-primary); }
 .gh-card-excerpt { color: var(--color-text-secondary) !important; }
 
 /* Series cards: the short ground line from the logo, in the series color,
-   replaces the side stripe. Three across, so six cards fill two rows. */
+   replaces the side stripe. Three across, so the seventh card starts a third row. */
 .bwf-series-nav .bwf-series-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .bwf-series-nav .bwf-series-card { border: 1px solid var(--color-border); padding: 22px 24px; }
 .bwf-series-nav .bwf-series-card::before { content: ""; width: 34px; height: 3px; background: var(--bwf-accent); }
@@ -528,7 +528,7 @@ a { color: var(--color-accent-primary); }
    above and below, which suits a landing page with nothing beneath it. On a
    publication it leaves two dead bands: 160px above the headline, and 218px
    between the signup form and the series row (the header's 160px bottom
-   padding plus the row's own 58px margin). The six series cards were pushed to
+   padding plus the row's own 58px margin). The series cards (six then) were pushed to
    756px and clipped by the fold, so the first screen carried 378px of void
    against 206px of content. These values lift the whole card row above the
    fold at 1440x900. The headline, role line and form are untouched.

@@ -4,7 +4,8 @@ import argparse, re, sys
 from api import Ghost
 
 SERIES = ["operational-learning", "data-done-right", "across-the-divide",
-          "real-talk-to-real-results", "architecture-that-persuades", "who-pays-for-clarity"]
+          "real-talk-to-real-results", "architecture-that-persuades", "who-pays-for-clarity",
+          "decision-system"]
 RETIRED = [r"Real Talk\. Real Strategy", r"Down to the Hardware", "#" + "4A8A7A"]
 
 a = argparse.ArgumentParser(); a.add_argument("--port", default="2368"); a = a.parse_args()
@@ -28,7 +29,7 @@ def items(kind):
 
 _, _, home = g.get("/")
 cards = re.findall(r'class="bwf-series-card"[^>]*href="([^"]+)"', home)
-check(cards == [f"/{s}/" for s in SERIES], f"home shows the six series cards once, in order ({len(cards)} found)")
+check(cards == [f"/{s}/" for s in SERIES], f"home shows the {len(SERIES)} series cards once, in order ({len(cards)} found)")
 check(len(re.findall(r'<section class="bwf-series-nav\b', home)) == 1 and "sn.className" not in home, "old injected series row is absent")
 check("Grounded certainty for digital transformation leaders." in home, "tagline is on the home page")
 check(re.search(r'<p class="bwf-role-line">[^<]+</p>', home), "role line is under the headline")
@@ -38,7 +39,8 @@ for s in SERIES:
     code, where, html = g.get(f"/{s}/")
     n = len(re.findall(r'<article class="gh-card\b', html))
     check(code == 200 and "<h1" in html and n > 0, f"/{s}/ opens with a heading and {n} articles")
-check(g.get(f"/tag/{SERIES[1]}/")[1] == f"/{SERIES[1]}/", "old tag address redirects to the series page")
+stuck = [s for s in SERIES if g.get(f"/tag/{s}/")[1] != f"/{s}/"]
+check(not stuck, f"old tag addresses redirect to the series pages {stuck or ''}")
 
 pages = [(k, i) for k in ("posts", "pages") for i in items(k)]
 broken, moved, retired, bare = [], [], [], []
