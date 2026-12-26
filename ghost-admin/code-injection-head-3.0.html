@@ -134,7 +134,8 @@ a { color: var(--color-accent-primary); }
   line-height: 1.65;
   letter-spacing: 0;
 }
-.gh-content > p { margin-block-end: 1.5em; }
+/* No bottom margin on paragraphs: Source already sets 28px above each block, and
+   the article grid adds margins together instead of collapsing them. */
 
 /* Headings set in Newsreader. Tighter leading and slight negative tracking:
    a serif at display size needs both, and Source's default assumes a sans. */
@@ -310,7 +311,7 @@ a { color: var(--color-accent-primary); }
   color: var(--color-text-secondary);
   padding-left: 2.4em;
   text-indent: -2.4em;      /* hanging indent */
-  margin-block-end: 0.8em;
+  margin-block: 0.8em 0;
 }
 /* The hanging indent above assumes one <p> per source. Two articles instead put
    every source in a single <p> split by <br>, and text-indent only pulls back
