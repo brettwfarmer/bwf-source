@@ -9,7 +9,7 @@ LIVE = "https://www.brettwfarmer.com"
 THEME = {
     "site_background_color": "#040A1C", "header_style": "Landing", "background_image": False,
     "signup_heading": "New articles by email",
-    "signup_subheading": "On governance, data, and what happens after the kickoff.",
+    "signup_subheading": "On leading technology change, from the first plan to everyday use.",
 }
 MENU = [("Home", "/"), ("About", "/about/"),
         ("Start here", "/start-here-if-you-inherited-a-function-you-didnt-build/"), ("Let's Connect!", "/contact/")]
