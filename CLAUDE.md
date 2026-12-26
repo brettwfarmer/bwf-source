@@ -25,7 +25,13 @@ git diff upstream/main --stat -- . ':!CLAUDE.md' ':!README.md' ':!.gitignore' ':
 - **Brand tokens and fonts live in Ghost Code Injection, not the theme.** Do not move colors, fonts, or brand CSS into theme files. This is deliberate: brand changes must never require a theme release. Reference copies live in `ghost-admin/` in this repo, but they are applied by hand in Ghost Admin.
 - **routes.yaml is not a theme file.** A reference copy lives in `ghost-admin/`; it is uploaded in Ghost Admin > Settings > Labs.
 - **Retired teal `#4A8A7A` appears nowhere.** Not in code, not in comments, not in examples.
-- **The retired taglines appear nowhere:** "Real Talk. Real Strategy. Real Results." and "Down to the Hardware" are both retired brand language.
+- **The retired taglines appear nowhere in the theme, the Code Injection, or anything written from 2026-12-25 onward:**
+  "Real Talk. Real Strategy. Real Results." and "Down to the Hardware" are both retired brand language.
+  **Exception, ruled by Brett on 2026-12-25:** the sign-off "Real talk. Real strategy. Real results in
+  digital transformation." stays in the 20 pre-rebrand articles that already carry it. It is published
+  history and shows how the brand evolved. Do not propose removing it again. The test site checker prints
+  a NOTE listing those 20 on every run; that NOTE is expected and is not a regression. The same line in a
+  NEW article, or anywhere in the theme or injection, still is.
 - **The two arc cards are gated.** "Architecture That Persuades" and "Who Pays for Clarity" render only when their tag holds at least 3 published posts (via `{{#get}}` count in the partial). Keep the gate even though both arcs currently satisfy it; it is the correct behavior for future arcs.
 - **Never pure white (#FFFFFF) or pure black (#000000)** anywhere in any styling you do touch. Text on dark uses `#E8E6E0`; darkest value is `#040A1C`.
 - `npx gscan .` must pass clean for Ghost 6.x before any release zip is built.
