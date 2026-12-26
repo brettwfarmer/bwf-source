@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Load content, theme, routes, styles, and settings into the local test site.
 Applies the same things launch applies by hand in Ghost Admin."""
-import argparse, pathlib, re
+import argparse, json, pathlib, re
 from api import Ghost, EMAIL, PASSWORD
 
 ADMIN = pathlib.Path(__file__).resolve().parents[2]
@@ -11,6 +11,11 @@ THEME = {
     "signup_heading": "New articles by email",
     "signup_subheading": "On governance, data, and what happens after the kickoff.",
 }
+MENU = [("Home", "/"), ("About", "/about/"),
+        ("Start here", "/start-here-if-you-inherited-a-function-you-didnt-build/"), ("Let's Connect!", "/contact/")]
+FOOTER = [("Privacy", "/privacy/"), ("Sign up", "#/portal/")]
+SEARCH = "Articles on leading technology and transformation, from the first plan to everyday use. By Brett W. Farmer."
+nav = lambda items: json.dumps([{"label": l, "url": u} for l, u in items])
 TAGLINE = "Grounded certainty for digital transformation leaders."
 
 a = argparse.ArgumentParser()
@@ -43,10 +48,14 @@ styles = re.sub(r"<!--.*?-->|/\*.*?\*/", "", (ADMIN / "code-injection-head-3.0.h
 styles = re.sub(r"\n\s*\n+", "\n", styles).strip() + "\n"
 pathlib.Path(a.zip).with_name("site-header-styles.html").write_text(styles)
 img = {k: g.upload("images/upload/", "file", f, (ADMIN / "brand" / f).read_bytes(), "image/png")["images"][0]["url"]
-       for k, f in (("logo", "bwf-logo-on-navy-1600.png"), ("icon", "bwf-icon-navy-512.png"))}
+       for k, f in (("logo", "bwf-logo-on-navy-1600.png"), ("icon", "bwf-icon-navy-512.png"),
+                    ("share", "bwf-share-1200x630.png"))}
 g.call("PUT", "settings/", {"settings": [
     {"key": "logo", "value": img["logo"]}, {"key": "icon", "value": img["icon"]},
     {"key": "accent_color", "value": "#7EB3CC"}, {"key": "description", "value": TAGLINE},
+    {"key": "og_image", "value": img["share"]}, {"key": "twitter_image", "value": img["share"]},
+    {"key": "meta_description", "value": SEARCH},
+    {"key": "navigation", "value": nav(MENU)}, {"key": "secondary_navigation", "value": nav(FOOTER)},
     {"key": "codeinjection_head", "value": styles},
     {"key": "codeinjection_foot", "value": ""}]})
 cs = g.call("GET", "custom_theme_settings/")["custom_theme_settings"]

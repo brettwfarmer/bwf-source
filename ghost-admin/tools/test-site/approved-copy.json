@@ -1,67 +1,81 @@
 {
-  "new_tags": {
-    "Orientation": "orientation",
-    "Getting Real About Digital Transformation": "getting-real-about-digital-transformation"
+ "new_tags": {
+  "Orientation": "orientation",
+  "Getting Real About Digital Transformation": "getting-real-about-digital-transformation"
+ },
+ "tag_descriptions": {
+  "architecture-that-persuades": "The slide that wins approval is often the one that leaves out what the decision will cost.",
+  "who-pays-for-clarity": "When an organization asks for visibility, the first people to provide it take on the extra work and the hard questions.",
+  "real-talk-roundup": "Each roundup introduces five articles and ends with the main points from all of them.",
+  "data-done-right": "People act on a number when its owner is named and they can trace where it came from.",
+  "across-the-divide": "Technology leaders earn a say in strategy by learning how the plant floor or the public office already works.",
+  "real-talk-to-real-results": "Results last when a leader stays accountable, decision rights are clear, and success is measured in business outcomes.",
+  "decision-system": "A decision is finished when daily work changes, and it lasts when anyone can look up what was decided and why."
+ },
+ "post_tags": {
+  "maps-that-decide": "Architecture That Persuades",
+  "a-wrong-name-beats-an-empty-box": "Who Pays for Clarity",
+  "the-iteration-is-the-work": "Orientation",
+  "start-here-if-you-inherited-a-function-you-didnt-build": "Orientation",
+  "the-words-for-it": "Orientation",
+  "digital-transformation-starts-at-the-core-heres-why": "Getting Real About Digital Transformation",
+  "you-dont-need-a-new-tool-you-need-a-new-mindset": "Getting Real About Digital Transformation",
+  "getting-real-about-digital-transformation-what-weve-learned": "Getting Real About Digital Transformation",
+  "closing-2025-when-agreement-stops-being-the-hard-part": "A Decision System That Holds"
+ },
+ "subheads": {
+  "digital-transformation-starts-at-the-core-heres-why": "New technology pays off only when the data is trusted, the systems are ready, and the work is tied to a business outcome.",
+  "you-dont-need-a-new-tool-you-need-a-new-mindset": "Software bought before the problem is defined and the process is clear will only scale the confusion you already have.",
+  "dirty-data-expensive-decisions": "When nobody owns data quality, the business pays for it in rework, bad forecasts, and leaders who second-guess every number.",
+  "scaling-with-purpose": "Growth multiplies whatever is already broken, so settle ownership and process before you add people and systems.",
+  "getting-real-about-digital-transformation-what-weve-learned": "Culture, mindset, data, and scaling depend on each other, so a transformation that skips one weakens the rest.",
+  "accountability-starts-at-the-top": "When no leader will answer for the result, the timeline drifts and vendors start steering the roadmap.",
+  "governance-without-bureaucracy": "Clear decision rights, built into the work people already do, speed teams up and prevent the rework that comes from skipping them.",
+  "from-features-to-outcomes": "Every initiative needs a business result it is meant to change and one owner who answers for that change.",
+  "across-the-divide-why-technology-must-be-strategy-not-just-support": "Companies get more from technology when its leaders help set the plan instead of waiting for the business to hand them one.",
+  "execution-that-sticks": "Programs fail after the launch, when leaders step back and nobody checks whether the new way is still in use.",
+  "across-the-divide-technology-as-strategy-in-the-public-sector": "When government IT is invited in after the decisions are made, it spends its time cleaning up instead of shaping the mission.",
+  "real-talk-to-real-results-how-transformation-becomes-a-habit": "Change lasts when leaders keep doing the dull parts, the reviews and the follow-up, long after the launch.",
+  "execution-in-the-public-sector-building-momentum-within-constraints": "Public money demands caution, so lasting progress in government comes from small, visible results that other teams can reuse.",
+  "building-the-foundation-for-trust": "When reports disagree, people stop believing all of them, and it takes named owners and consistent data to earn that belief back.",
+  "closing-2025-when-agreement-stops-being-the-hard-part": "Clean numbers and a room that agrees still produce nothing until ownership and decision rights make follow-through the default.",
+  "real-talk-roundup-october-15-2025": "These five articles cover what keeps a transformation going after launch, from accountable leaders to governance that speeds decisions.",
+  "real-talk-roundup-february-1-2026": "Agreement is the easy part, and these five articles cover what it takes for a decision to last beyond the meeting.",
+  "real-talk-roundup-february-15-2026": "These five articles build one decision system, from who is allowed to decide to how the decision changes daily work.",
+  "real-talk-roundup-march-15-2026": "These five articles cover how to make a decision stick and how to know when it has earned a second look.",
+  "real-talk-roundup-march-31-2026": "These five articles ask whether your organization learns from a hard week or only gets through it."
+ },
+ "subhead_fixes": {
+  "architecture-that-persuades-the-diagram-that-stayed": [
+   "stayed on the side",
+   "stayed on the slide"
+  ]
+ },
+ "author_bio": {
+  "brettwfarmer": "I lead technology and transformation from the first plan to everyday use. I've worked in local government IT, satellite mission operations, and manufacturing. I write about what makes a change last once someone has to run the place with it."
+ },
+ "pages": {
+  "about": {
+   "html": "<p><em>I lead technology and transformation from the first plan to everyday use, and I write about what makes it last.</em></p><img src=\"https://brettwfarmer.com/content/images/2025/10/nAbV8d74MLgg8Z9S.jpg\" alt=\"Brett W. Farmer\"><p>I'm Brett W. Farmer. I lead enterprise data, integration, analytics, and AI as one portfolio. My career has crossed local government IT, satellite mission operations, and manufacturing. Today I work for a building-products manufacturer, with a team that spans direct reports and an outside delivery partner. The hard decisions are what gets built, what gets retired, and what waits its turn.</p><p>I completed my Bachelor of Applied Science at George Mason University in December 2026. In 2027 I begin the MBA program at its Costello College of Business.</p><h2>A change I've led</h2><p>Data, integration, analytics, and AI depend on each other, so I lead them as one change.</p><p>It began with a business case. I built it with leaders across the company and secured the funding. Then I led the work on the platform's architecture, how systems connect, and who owns each kind of data.</p><p>Sales and operational data has run on the new platform since August 2026, and the old data warehouse is being retired. Along the way I founded the company's first formal enterprise architecture practice, so the next decision has an owner and a record.</p><p>AI builds on that foundation. The rules for choosing projects and using AI responsibly are part of the same portfolio.</p><h2>What I write about</h2><p>A transformation gets approved in a meeting. Then Monday comes, and someone has to run the place with it. These articles are about that second part: who owns a decision once the kickoff is over, and which standards still hold when the week goes badly.</p><p><strong><a href=\"/operational-learning/\">Operational Learning</a></strong>: Building systems that keep lessons learned under pressure.</p><p><strong><a href=\"/data-done-right/\">Data Done Right</a></strong>: From numbers nobody trusts to decisions you can defend.</p><p><strong><a href=\"/across-the-divide/\">Across the Divide</a></strong>: IT as strategy, in manufacturing and the public sector.</p><p><strong><a href=\"/real-talk-to-real-results/\">Real Talk to Real Results</a></strong>: How transformation gets past the kickoff and becomes habit.</p><p><strong><a href=\"/architecture-that-persuades/\">Architecture That Persuades</a></strong>: How a diagram or a roadmap date changes a decision.</p><p><strong><a href=\"/who-pays-for-clarity/\">Who Pays for Clarity</a></strong>: The real cost of clarity, and who ends up carrying it.</p><p><strong><a href=\"/decision-system/\">A Decision System That Holds</a></strong>: How an agreed decision survives its first hard week.</p><p>New here? <a href=\"/the-words-for-it/\">The Words for It</a> explains the terms these articles share.</p><h2>Stay in touch</h2><p>Subscribe and new articles arrive by email. I post shorter pieces on <a href=\"https://linkedin.com/in/brett-w-farmer\">LinkedIn</a>. If something here matches a problem on your desk, <a href=\"/contact/\">write to me</a>.</p>",
+   "show_title_and_feature_image": true,
+   "meta_description": "Brett W. Farmer leads technology and transformation from the first plan to everyday use, and writes about what makes it last."
   },
-  "tag_descriptions": {
-    "architecture-that-persuades": "The slide that wins approval is often the one that leaves out what the decision will cost.",
-    "who-pays-for-clarity": "When an organization asks for visibility, the first people to provide it take on the extra work and the hard questions.",
-    "real-talk-roundup": "Each roundup introduces five articles and ends with the main points from all of them.",
-    "data-done-right": "People act on a number when its owner is named and they can trace where it came from.",
-    "across-the-divide": "Technology leaders earn a say in strategy by learning how the plant floor or the public office already works.",
-    "real-talk-to-real-results": "Results last when a leader stays accountable, decision rights are clear, and success is measured in business outcomes.",
-    "decision-system": "A decision is finished when daily work changes, and it lasts when anyone can look up what was decided and why."
+  "contact": {
+   "title": "Write to me",
+   "html": "<p>If something I've written matches a problem on your desk, email me at <a href=\"mailto:brett@brettwfarmer.com\">brett@brettwfarmer.com</a>.</p><p>Good reasons to write:</p><ul><li>You're dealing with a decision that keeps getting reopened, or numbers nobody trusts.</li><li>You've seen one of these patterns play out differently.</li><li>You think I got something wrong.</li></ul><p>A few sentences about what happened is enough to start. Please leave out names and anything confidential.</p><p>I read every message myself. I can't promise how soon I'll reply.</p><p>I'm also on <a href=\"https://linkedin.com/in/brett-w-farmer\">LinkedIn</a> and <a href=\"https://bsky.app/profile/brettwfarmer.com\">Bluesky</a>.</p>",
+   "meta_description": "Email Brett W. Farmer about a decision that keeps getting reopened, numbers nobody trusts, or something an article got wrong."
   },
-  "post_tags": {
-    "maps-that-decide": "Architecture That Persuades",
-    "a-wrong-name-beats-an-empty-box": "Who Pays for Clarity",
-    "the-iteration-is-the-work": "Orientation",
-    "start-here-if-you-inherited-a-function-you-didnt-build": "Orientation",
-    "the-words-for-it": "Orientation",
-    "digital-transformation-starts-at-the-core-heres-why": "Getting Real About Digital Transformation",
-    "you-dont-need-a-new-tool-you-need-a-new-mindset": "Getting Real About Digital Transformation",
-    "getting-real-about-digital-transformation-what-weve-learned": "Getting Real About Digital Transformation",
-    "closing-2025-when-agreement-stops-being-the-hard-part": "A Decision System That Holds"
-  },
-  "subheads": {
-    "digital-transformation-starts-at-the-core-heres-why": "New technology pays off only when the data is trusted, the systems are ready, and the work is tied to a business outcome.",
-    "you-dont-need-a-new-tool-you-need-a-new-mindset": "Software bought before the problem is defined and the process is clear will only scale the confusion you already have.",
-    "dirty-data-expensive-decisions": "When nobody owns data quality, the business pays for it in rework, bad forecasts, and leaders who second-guess every number.",
-    "scaling-with-purpose": "Growth multiplies whatever is already broken, so settle ownership and process before you add people and systems.",
-    "getting-real-about-digital-transformation-what-weve-learned": "Culture, mindset, data, and scaling depend on each other, so a transformation that skips one weakens the rest.",
-    "accountability-starts-at-the-top": "When no leader will answer for the result, the timeline drifts and vendors start steering the roadmap.",
-    "governance-without-bureaucracy": "Clear decision rights, built into the work people already do, speed teams up and prevent the rework that comes from skipping them.",
-    "from-features-to-outcomes": "Every initiative needs a business result it is meant to change and one owner who answers for that change.",
-    "across-the-divide-why-technology-must-be-strategy-not-just-support": "Companies get more from technology when its leaders help set the plan instead of waiting for the business to hand them one.",
-    "execution-that-sticks": "Programs fail after the launch, when leaders step back and nobody checks whether the new way is still in use.",
-    "across-the-divide-technology-as-strategy-in-the-public-sector": "When government IT is invited in after the decisions are made, it spends its time cleaning up instead of shaping the mission.",
-    "real-talk-to-real-results-how-transformation-becomes-a-habit": "Change lasts when leaders keep doing the dull parts, the reviews and the follow-up, long after the launch.",
-    "execution-in-the-public-sector-building-momentum-within-constraints": "Public money demands caution, so lasting progress in government comes from small, visible results that other teams can reuse.",
-    "building-the-foundation-for-trust": "When reports disagree, people stop believing all of them, and it takes named owners and consistent data to earn that belief back.",
-    "closing-2025-when-agreement-stops-being-the-hard-part": "Clean numbers and a room that agrees still produce nothing until ownership and decision rights make follow-through the default.",
-    "real-talk-roundup-october-15-2025": "These five articles cover what keeps a transformation going after launch, from accountable leaders to governance that speeds decisions.",
-    "real-talk-roundup-february-1-2026": "Agreement is the easy part, and these five articles cover what it takes for a decision to last beyond the meeting.",
-    "real-talk-roundup-february-15-2026": "These five articles build one decision system, from who is allowed to decide to how the decision changes daily work.",
-    "real-talk-roundup-march-15-2026": "These five articles cover how to make a decision stick and how to know when it has earned a second look.",
-    "real-talk-roundup-march-31-2026": "These five articles ask whether your organization learns from a hard week or only gets through it."
-  },
-  "subhead_fixes": {
-    "architecture-that-persuades-the-diagram-that-stayed": [
-      "stayed on the side",
-      "stayed on the slide"
-    ]
-  },
-  "author_bio": {
-    "brettwfarmer": "I've worked in local government IT, satellite mission operations, and manufacturing. I write about what happens after a transformation is approved, when someone has to run the place with it."
-  },
-  "pages": {
-    "about": {
-      "html": "<p><em>I lead enterprise data, integration, analytics, and AI as one portfolio.</em></p><p>I'm Brett W. Farmer. My career has crossed local government IT, satellite mission operations, and manufacturing. Today I work for a building-products manufacturer, with a team that spans direct reports and an outside delivery partner. The hard decisions are what gets built, what gets retired, and what waits its turn.</p><p>I completed my Bachelor of Applied Science at George Mason University in December 2026. In 2027 I begin the MBA program at its Costello College of Business.</p><h2>What I write about</h2><p>A transformation gets approved in a meeting. Then Monday comes, and someone has to run the place with it. These articles are about that second part: who owns a decision once the kickoff is over, and which standards still hold when the week goes badly.</p><p><strong><a href=\"/operational-learning/\">Operational Learning</a></strong>: Building systems that keep lessons learned under pressure.</p><p><strong><a href=\"/data-done-right/\">Data Done Right</a></strong>: From numbers nobody trusts to decisions you can defend.</p><p><strong><a href=\"/across-the-divide/\">Across the Divide</a></strong>: IT as strategy, in manufacturing and the public sector.</p><p><strong><a href=\"/real-talk-to-real-results/\">Real Talk to Real Results</a></strong>: How transformation gets past the kickoff and becomes habit.</p><p><strong><a href=\"/architecture-that-persuades/\">Architecture That Persuades</a></strong>: How a diagram or a roadmap date changes a decision.</p><p><strong><a href=\"/who-pays-for-clarity/\">Who Pays for Clarity</a></strong>: The real cost of clarity, and who ends up carrying it.</p><p><strong><a href=\"/decision-system/\">A Decision System That Holds</a></strong>: How an agreed decision survives its first hard week.</p><p>New here? <a href=\"/the-words-for-it/\">The Words for It</a> explains the terms these articles share.</p><h2>Stay in touch</h2><p>Subscribe and new articles arrive by email. I post shorter pieces on LinkedIn. If something here matches a problem on your desk, <a href=\"/contact/\">write to me</a>.</p>",
-      "show_title_and_feature_image": true
-    },
-    "contact": {
-      "title": "Write to me",
-      "html": "<p>If something I've written matches a problem on your desk, email me at <a href=\"mailto:brett@brettwfarmer.com\">brett@brettwfarmer.com</a>.</p><p>Good reasons to write:</p><ul><li>You're dealing with a decision that keeps getting reopened, or numbers nobody trusts.</li><li>You've seen one of these patterns play out differently.</li><li>You think I got something wrong.</li></ul><p>A few sentences about what happened is enough to start. Please leave out names and anything confidential.</p><p>I read every message myself. I can't promise how soon I'll reply.</p><p>I'm also on <a href=\"https://linkedin.com/in/brett-w-farmer\">LinkedIn</a> and <a href=\"https://bsky.app/profile/brettwfarmer.com\">Bluesky</a>.</p>"
-    }
+  "resources": {
+   "title": "Resources",
+   "html": "<p>These are four working documents you can fill in with your team. Each one opens as a PDF on Google Drive.</p><h2>Digital Transformation Readiness Checklist</h2><p>Score your organization on data, operations, and strategy before you start.</p><p><a href=\"https://drive.google.com/file/d/1usFUqXYhCtVe7cUnw0zxNG7wFISp3cYi/view\">Open the PDF</a>, or read the article: <a href=\"/getting-real-about-digital-transformation-what-weve-learned/\">Getting Real About Digital Transformation</a>.</p><h2>Decision Boundary Card</h2><p>Write down who can decide, what limits apply, and what sends the decision higher.</p><p><a href=\"https://drive.google.com/file/d/1ogHqV7xm51YYAdQgwzJkag8sDUItOKQr/view\">Open the PDF</a>, or read the article: <a href=\"/decision-boundaries-autonomy-without-drift/\">Decision Boundaries</a>.</p><h2>Decision Escalation Pack</h2><p>Set the triggers, the path, and the time limits before something goes wrong.</p><p><a href=\"https://drive.google.com/file/d/1-M8Dx67ZzMktfMP5y2MmGSSoXUYuroso/view\">Open the PDF</a>, or read the article: <a href=\"/decision-escalations-the-ladder-that-keeps-work-moving/\">Decision Escalations</a>.</p><h2>Decision Memory Companion</h2><p>Record what was decided, why, and what would reopen it.</p><p><a href=\"https://drive.google.com/file/d/1S4Zl2f_uG6bHe6vrshH5hRsfFSUnMuJD/view\">Open the PDF</a>, or read the article: <a href=\"/decision-memory-speed-that-doesnt-forget/\">Decision Memory</a>.</p>",
+   "meta_description": "Four working documents for transformation leaders: a readiness checklist and tools for decision limits, escalation, and memory."
   }
+ },
+ "new_pages": {
+  "privacy": {
+   "title": "Privacy",
+   "html": "<p>This page covers what brettwfarmer.com collects and how to have it removed.</p><h2>If you subscribe</h2><p>I keep your email address, and your name if you give it, so I can send you new articles. The site also records when you signed up and which page or link brought you here. The emails can record whether they were opened and which links were clicked.</p><p>I don't sell or rent subscriber information.</p><h2>If you only read</h2><p>The site counts visits, popular pages, where visitors came from, and their country. Ghost, which hosts the site and its subscriber list, says this counting doesn't use cookies to identify anyone.</p><h2>Other companies involved</h2><p>Your browser loads some fonts from Google and some site features from jsDelivr, so those companies receive your IP address. Links to Google Drive, LinkedIn, and other sites follow those sites' own policies.</p><h2>If you write to me</h2><p>I use your message to reply to you. I won't publish it without asking.</p><h2>How to leave</h2><p>Every email has an unsubscribe link. To see or delete what I have about you, write to <a href=\"mailto:brett@brettwfarmer.com\">brett@brettwfarmer.com</a>.</p><p>Last updated December 26, 2026.</p>",
+   "meta_description": "What brettwfarmer.com collects from readers and subscribers, and how to have it removed."
+  }
+ }
 }

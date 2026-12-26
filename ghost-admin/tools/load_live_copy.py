@@ -12,7 +12,7 @@ Run it after the theme and routes are live and the test site is approved.
 - Saves the old text to ~/bwf-copy-backup before writing. That folder is outside
   this repository; never commit it.
 - Shows old and new text for every change and writes only if APPLY is typed.
-- Creates the two approved tags and never touches article text, titles, or
+- Creates the two approved tags and the Privacy page, and never touches article text, titles, or
   addresses. Reads everything back at the end. Safe to run again.
 """
 import argparse, base64, getpass, hashlib, hmac, json, os, pathlib, re, sys, time
@@ -58,7 +58,7 @@ def show(c, fields, before):
     print(f"\n{c['kind'][:-1].upper()}  {c['slug']}" + ("   (new)" if c["id"] is None else ""))
     for k, v in fields.items():
         if k == "html" or k == "lexical":
-            print("  page text: replaced with the approved text" if k == "html" else "  page text: old text put back")
+            print("  page text: the approved text" if k == "html" else "  page text: old text put back")
             continue
         print(f"  {k}\n    old: {(before or {}).get(k) or '(empty)'}\n    new: {v or '(empty)'}")
 
@@ -82,7 +82,7 @@ if a.restore:
     if saved["site"] != site["url"]:
         raise SystemExit(f"That backup is from {saved['site']}.")
     changes = [c for c in saved["changes"] if c["id"]]
-    skipped = [f"tag {c['slug']} was created by the load; delete it in Ghost Admin if you want it gone"
+    skipped = [f"{c['kind'][:-1]} {c['slug']} was created by the load; delete it in Ghost Admin if you want it gone"
                for c in saved["changes"] if not c["id"]]
     todo = [(c, c["before"]) for c in changes]
     for c, f in todo:
