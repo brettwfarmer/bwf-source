@@ -66,6 +66,8 @@ if sample is None:
 else:
     slug, tag = sample["slug"], sample["tags"][0]["slug"]
     body = g.get(f"/{slug}/")[2]
+    check(re.search(r'<a class="gh-article-tag" href="[^"]+">[^<]+</a>', body),
+          f"the series name shows above the title on /{slug}/")
     tail = body[body.find("Read more"):]
     related = re.findall(r'class="gh-card-title[^"]*"[^>]*>\s*<a href="[^"]*?/([^/"]+)/"', tail)
     if not related:
