@@ -416,6 +416,10 @@ a { color: var(--color-accent-primary); }
 }
 .gh-content .kg-bookmark-description,
 .gh-content .kg-bookmark-metadata { color: var(--color-text-secondary); }
+/* Ghost's own card stylesheet hardcodes the system font on bookmark cards, so
+   they need the body face named explicitly. */
+.gh-content .kg-bookmark-card,
+.gh-content .kg-bookmark-card * { font-family: var(--gh-font-body); }
 
 /* NOT IMPLEMENTED - soft anchors. 4.4 specifies DM Sans Medium 18-20px in
    accent-secondary, replacing formal H2/H3 in chapter-flow articles. There is
