@@ -51,6 +51,28 @@ for kind, i in pages:
 check(not broken, f"all {len(pages)} published posts and pages open {broken or ''}")
 check(not moved, f"every address is unchanged {moved or ''}")
 check(not any(re.search(p, home, re.I) for p in RETIRED), "no retired brand language on the home page")
+
+# "Read more" is scoped to the post's own series by the filter in post.hbs. Stock
+# Source filters on id alone, which ended every article with the same four recent
+# posts. Two earlier attempts at that filter left the block missing from the whole
+# site while every check here still passed, so it is checked explicitly now.
+tagged = g.call("GET", "posts/?limit=100&filter=status:published&fields=slug&include=tags")["posts"]
+sample = next((p for p in tagged
+               if p.get("tags") and p["tags"][0]["slug"] in SERIES), None)
+if sample is None:
+    check(False, "found a published post in a series to test Read more against")
+else:
+    slug, tag = sample["slug"], sample["tags"][0]["slug"]
+    body = g.get(f"/{slug}/")[2]
+    tail = body[body.find("Read more"):]
+    related = re.findall(r'class="gh-card-title[^"]*"[^>]*>\s*<a href="[^"]*?/([^/"]+)/"', tail)
+    if not related:
+        related = re.findall(r'<a class="gh-card-title[^"]*" href="[^"]*?/([^/"]+)/"', tail)
+    in_tag = {i["slug"] for i in g.call(
+        "GET", f"posts/?limit=all&filter=status:published%2Btag:{tag}&fields=slug")["posts"]}
+    stray = [r for r in related if r not in in_tag]
+    check(bool(related) and not stray,
+          f"Read more on /{slug}/ stays inside {tag} ({len(related)} shown{', stray: ' + ', '.join(stray) if stray else ''})")
 for label, L in (("contain retired brand language (review the text)", retired), ("have no sharing image", bare)):
     if L: print(f"NOTE  {len(L)} items {label}: {', '.join(L)}")
 print(f"\n{len(bad)} failed." if bad else "\nAll checks passed.")
