@@ -22,6 +22,9 @@ the open decisions.
 - Brand: **Brett W. Farmer**
 - Tagline: **"Grounded certainty for digital transformation leaders."** (locked; tagline exploration is concluded)
 - Retired and must appear nowhere: "Real Talk. Real Strategy. Real Results." / "Down to the Hardware" / the synthwave-retrowave aesthetic / teal `#4A8A7A`.
+  Scope, ruled by Brett on 2026-12-25: this binds the theme, the Code Injection, and new writing. The
+  20 pre-rebrand articles that end on "Real talk. Real strategy. Real results in digital transformation."
+  keep it as published history. See CLAUDE.md.
 
 ## Core token system (nine tokens)
 
