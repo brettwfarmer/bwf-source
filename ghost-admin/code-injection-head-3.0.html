@@ -465,10 +465,33 @@ a { color: var(--color-accent-primary); }
   line-height: 1.32;
   color: var(--color-accent-secondary);
   border-left: 0;
-  border-block: 1px solid var(--color-border);
-  padding: 20px 0;
+  /* Rules removed. They were 1px solid var(--color-border) full width, which is
+     the identical treatment given to <hr> scene separators below. <hr> runs 257
+     times across 92% of the archive and 36 of 75 articles use both, so a reader
+     could not tell a scene break from a quote boundary, and two consecutive
+     quotes produced four hairlines inside 190px. The mark is now the short
+     ground line from the series cards, which is already the brand's device for
+     this. (Brett, 2026-12-25) */
+  border-block: 0;
+  padding: 0;
+  margin-top: 56px;
   margin-left: 0;
 }
+.gh-content blockquote::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: var(--color-accent-secondary);
+  margin-bottom: 16px;
+}
+/* Only Barlow 800 upright is loaded, so an <em> inside a pull quote made the
+   browser synthesize an oblique by skewing the upright face. On an 800 weight
+   that distorts badly. 14 of the 78 quotes in the archive are <em>-wrapped.
+   The markup is untouched; this is presentation only. */
+.gh-content blockquote em,
+.gh-content blockquote i { font-style: normal; }
+.gh-content blockquote { font-synthesis: none; }
 
 /* Source falls back to pure white for text on dark grounds. */
 :root.has-light-text, .has-light-text .gh-footer, .has-light-text body { color: var(--color-text-primary); }
