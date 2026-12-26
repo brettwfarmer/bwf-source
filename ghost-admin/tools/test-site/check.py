@@ -54,6 +54,15 @@ check(not broken, f"all {len(pages)} published posts and pages open {broken or '
 check(not moved, f"every address is unchanged {moved or ''}")
 check(not any(re.search(p, home, re.I) for p in RETIRED), "no retired brand language on the home page")
 
+have = {i["slug"] for k, i in pages if k == "pages"}
+for path in ["/"] + [f"/{s}/" for s in ("about", "contact", "resources", "privacy") if s in have]:
+    html = g.get(path)[2]
+    check(re.search(r'<meta name="description" content="[^"]+', html) and re.search(r'property="og:image" content="[^"]*bwf-share', html),
+          f"{path} has a search description and the current link preview picture")
+menu = re.findall(r'<li class="nav-[^"]*"[^>]*>\s*<a href="([^"]+)"', home)
+check(any("/start-here-" in u for u in menu) and not any("/resources/" in u for u in menu),
+      "the menu has Start here and not Resources")
+
 # "Read more" is scoped to the post's own series by the filter in post.hbs. Stock
 # Source filters on id alone, which ended every article with the same four recent
 # posts. Two earlier attempts at that filter left the block missing from the whole

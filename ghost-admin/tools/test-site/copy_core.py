@@ -36,7 +36,8 @@ def words(html):
 
 def links(html):
     return [re.sub(r"^https?://[^/]*brettwfarmer\.com(?=/)|^http://localhost:\d+|^__GHOST_URL__", "", u)
-            for u in re.findall(r'href="([^"]+)"', html or "")]
+            for u in re.findall(r'href="([^"]+)"', html or "")] + \
+           [u.rsplit("/", 1)[-1] for u in re.findall(r'<img[^>]* src="([^"]+)"', html or "")]
 
 
 def plan(copy, now):
@@ -84,6 +85,12 @@ def plan(copy, now):
         want("posts", slug, fields)
     for slug, fields in copy["pages"].items():
         want("pages", slug, fields)
+    for slug, fields in copy.get("new_pages", {}).items():
+        if slug in now["pages"]:
+            want("pages", slug, fields)
+        else:
+            changes.append({"kind": "pages", "slug": slug, "id": None, "before": None,
+                            "fields": {**fields, "slug": slug, "status": "published"}})
     for slug, bio in copy["author_bio"].items():
         want("users", slug, {"bio": bio})
     return changes, skipped
@@ -93,7 +100,7 @@ def write(g, change, fields=None):
     """Write one record. Ghost refuses the write if someone edited it meanwhile."""
     kind, body = change["kind"], dict(fields or change["fields"])
     if change["id"] is None:
-        g.call("POST", "tags/", {"tags": [body]})
+        g.call("POST", f"{kind}/" + ("?source=html" if "html" in body else ""), {kind: [body]})
         return
     now = g.call("GET", f"{kind}/{change['id']}/")[kind][0]
     if "tags" in body:
