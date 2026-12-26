@@ -506,6 +506,19 @@ a { color: var(--color-accent-primary); }
    weight, color, or the rule lines above and below. */
 @media (max-width: 480px) { .gh-content blockquote { font-size: 1.8rem; } }
 
+/* Hero spacing (Brett, 2026-12-25). Source's classic header reserves 160px
+   above and below, which suits a landing page with nothing beneath it. On a
+   publication it leaves two dead bands: 160px above the headline, and 218px
+   between the signup form and the series row (the header's 160px bottom
+   padding plus the row's own 58px margin). The six series cards were pushed to
+   756px and clipped by the fold, so the first screen carried 378px of void
+   against 206px of content. These values lift the whole card row above the
+   fold at 1440x900. The headline, role line and form are untouched.
+   .is-classic matches Source's own specificity; .gh-outer is needed because
+   the partial's own style block loads after this file. */
+.gh-header.is-classic { padding-top: 88px; padding-bottom: 56px; }
+.bwf-series-nav.gh-outer { margin-top: 32px; }
+
 /* Keyboard focus on the header Search and Menu buttons (Brett, 2026-12-25,
    decision D). Source leaves .gh-icon-button with no visible focus indicator,
    which fails WCAG 2.4.7; the brand system sets AA as the floor. Same ring this
