@@ -47,6 +47,20 @@ git diff upstream/main --stat -- . ':!CLAUDE.md' ':!README.md' ':!.gitignore' ':
 - `MAINTENANCE.md` — the original fork-maintenance procedure (superset absorbed into the deploy skill; kept for history).
 - `ghost-admin/` — reference copies of Code Injection and routes.yaml as applied (or to be applied) in Ghost Admin.
 
+## Reviewed and accepted (do not re-raise)
+
+Findings Brett reviewed on the 2026-12-25 test site pass and chose to leave as
+they are. A fresh QA pass will surface them again. They are decisions, not
+defects, so report them as settled or not at all.
+
+- **The retired sign-off in 20 pre-rebrand articles.** See the retired-taglines
+  constraint above for the full ruling.
+- **`/from-features-to-outcomes/` renders its nine reference citations as
+  blockquotes,** so the Sources list appears as bold amber pull quotes. Checked
+  across the archive: 78 blockquotes in total, and the 69 outside that article
+  are genuine pull quotes, so this is confined to that one post. Brett ruled on
+  2026-12-25 that it stays.
+
 ## Working conventions
 
 - US English spelling everywhere.
