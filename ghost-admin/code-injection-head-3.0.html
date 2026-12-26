@@ -271,22 +271,6 @@ a { color: var(--color-accent-primary); }
    Root is 62.5%, so 1rem = 10px and the document's px sizes map directly.
    ---------------------------------------------------------------------- */
 
-/* Pull quotes. 4.4: Newsreader Regular 24px, italic, text-primary, 4px left
-   border in accent-primary, indented 24px. This supersedes the blockquote
-   rule from the type-scale pass, which used a 3px border, secondary text and
-   upright roman - four deviations from the document, all now corrected. */
-.gh-content blockquote {
-  font-family: var(--gh-font-heading);
-  font-weight: 400;
-  font-style: italic;
-  font-size: 2.4rem;
-  line-height: 1.4;
-  color: var(--color-text-primary);
-  border-left: 4px solid var(--color-accent-primary);
-  padding-left: 24px;
-  margin-left: 24px;
-}
-
 /* Scene separators. NOT in section 4.4 - but <hr> is the most-used structural
    element in the archive by a wide margin (257 occurrences across 68 of 74
    posts, 92%), and the document does not mention it at all. Left unstyled it
@@ -297,14 +281,16 @@ a { color: var(--color-accent-primary); }
   margin-block: 2.4em;
 }
 
-/* Sources section. 4.4: heading SOURCES in DM Sans Medium 12px all-caps,
-   text-muted, 1px top border; list in DM Sans Regular 14px, text-secondary,
-   hanging indent. Ghost auto-generates heading IDs, so this needs no special
-   authoring - a heading with the text "Sources" already carries id="sources".
-   Each source is its own <p>, and Sources is always the last section, so the
-   general sibling combinator is safe here. */
+/* Sources section. 4.4 asked for the heading at 12px all-caps, text-muted, with
+   a 1px top border, and the list at 14px text-secondary with a hanging indent.
+   The fonts named there were DM Sans, which Brand System 3.0 retired; the label
+   font now comes from the --bwf-font-label rule further down this file, so no
+   font-family is set here. Ghost auto-generates heading IDs, so this needs no
+   special authoring: a heading reading "Sources" already carries id="sources".
+   Sources is always the last section, so the general sibling combinator is safe.
+   Most articles give each source its own <p>, but two use one <p> with <br>
+   separators; see the :has(br) rule below. */
 .gh-content [id="sources"] {
-  font-family: var(--gh-font-body);
   font-weight: 500;
   font-size: 1.2rem;
   letter-spacing: 0.08em;
@@ -325,6 +311,15 @@ a { color: var(--color-accent-primary); }
   padding-left: 2.4em;
   text-indent: -2.4em;      /* hanging indent */
   margin-block-end: 0.8em;
+}
+/* The hanging indent above assumes one <p> per source. Two articles instead put
+   every source in a single <p> split by <br>, and text-indent only pulls back
+   the first line of a block, so every later source sat indented at 2.4em and the
+   list read as a mistake. Where a source paragraph contains <br>, drop the
+   indent and set the lines flush. (Brett, 2026-12-25) */
+.gh-content [id="sources"] ~ p:has(br) {
+  padding-left: 0;
+  text-indent: 0;
 }
 
 /* Principle callouts. 4.4 asks for a bordered box carrying the literal word
