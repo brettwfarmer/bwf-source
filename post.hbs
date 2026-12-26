@@ -9,7 +9,7 @@
 
         <header class="gh-article-header gh-canvas">
 
-            {{#if primary_tag}}
+            {{#if post.primary_tag}}
                 <a class="gh-article-tag" href="{{primary_tag.url}}">{{primary_tag.name}}</a>
             {{/if}}
             <h1 class="gh-article-title is-title">{{title}}</h1>
@@ -67,8 +67,13 @@
 
 {{/post}}
 
+{{!-- BWF: scope Read more to the post's own series. Stock Source filters on id
+     alone, so every article ended with the same four most recent posts. A filter
+     string takes path lookups only, not block helpers, so the post.primary_tag guard
+     sits outside the get: a post with no tag shows no Read more block. --}}
 {{#if @custom.show_related_articles}}
-    {{#get "posts" include="authors" filter="id:-{{post.id}}" limit="4" as |next|}}
+{{#if post.primary_tag}}
+    {{#get "posts" include="authors" filter="id:-{{post.id}}+tag:{{post.primary_tag.slug}}" limit="4" as |next|}}
         {{#if next}}
             <section class="gh-container is-grid gh-outer" data-nosnippet>
                 <div class="gh-container-inner gh-inner">
@@ -82,4 +87,5 @@
             </section>
         {{/if}}
     {{/get}}
+{{/if}}
 {{/if}}
