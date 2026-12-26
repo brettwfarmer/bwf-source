@@ -74,7 +74,9 @@ curl -sf -o /dev/null --noproxy '*' "http://localhost:$PORT/" || { echo "Ghost d
 
 # 4. Content, theme, routes, styles, settings. Then the checks.
 python3 "$HERE/configure.py" --port "$PORT" --zip "$ZIP" ${EXPORT:+--export "$EXPORT"}
+COPY_OK=1; [ -n "$EXPORT" ] && { python3 "$HERE/apply_copy.py" --port "$PORT" || COPY_OK=0; }
 python3 "$HERE/check.py" --port "$PORT"
+[ "$COPY_OK" = 1 ] || { echo "The approved copy did not load correctly. See FAIL above."; exit 1; }
 echo
 echo "Test site: http://localhost:$PORT/"
 echo "Launch files: $ZIP"
