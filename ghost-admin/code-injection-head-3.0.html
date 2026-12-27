@@ -542,6 +542,46 @@ a { color: var(--color-accent-primary); }
 .gh-header.is-classic { padding-top: 88px; padding-bottom: 56px; }
 .bwf-series-nav.gh-outer { margin-top: 32px; }
 
+/* Home page lines (Brett, 2026-12-26). The LinkedIn banner's drawing: many
+   lines gather into one bundle around an amber line, under the signup form.
+   Decoration only, so it lives in backgrounds and adds no markup or theme file.
+   Drawn at fixed size from the center, so wider screens show more line and
+   nothing is stretched. The bundle sits 13px above the header's bottom edge,
+   midway between the form and the series row; if the hero padding above
+   changes, change `bottom` here to match. Phones have no room at the sides, so
+   ::before holds the two ends and ::after runs the bundle between them. */
+.home-template .gh-header.is-classic::before,
+.home-template .gh-header.is-classic::after {
+  position: absolute;
+  inset: 0 0 -24px;
+  pointer-events: none;
+}
+.home-template .gh-header.is-classic::before {
+  content: "";
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5120' height='330' fill='none'%3E%3Cpath stroke='%237EB3CC' stroke-opacity='.42' stroke-width='1.2' d='M0 7H2010.8L2280 276.2H2840L3109.2 7H5120M0 25H2023.7L2277 278.3H2843L3096.3 25H5120M0 43H2036.6L2274 280.4H2846L3083.4 43H5120M0 61H2049.5L2271 282.5H2849L3070.5 61H5120M0 79H2062.4L2268 284.6H2852L3057.6 79H5120M0 97H2075.3L2265 286.7H2855L3044.7 97H5120M0 115H2088.2L2262 288.8H2858L3031.8 115H5120M0 133H2101.1L2259 290.9H2861L3018.9 133H5120M0 169H2126.9L2253 295.1H2867L2993.1 169H5120M0 187H2139.8L2250 297.2H2870L2980.2 187H5120M0 205H2152.7L2247 299.3H2873L2967.3 205H5120M0 223H2165.6L2244 301.4H2876L2954.4 223H5120M0 241H2178.5L2241 303.5H2879L2941.5 241H5120M0 259H2191.4L2238 305.6H2882L2928.6 259H5120M0 277H2204.3L2235 307.7H2885L2915.7 277H5120'/%3E%3Ccircle cx='3109' cy='97' r='3.5' fill='%23040A1C' stroke='%237EB3CC' stroke-opacity='.85'/%3E%3Ccircle cx='2028' cy='115' r='3.5' fill='%23040A1C' stroke='%237EB3CC' stroke-opacity='.85'/%3E%3Ccircle cx='3087' cy='169' r='3.5' fill='%23040A1C' stroke='%237EB3CC' stroke-opacity='.85'/%3E%3Ccircle cx='2055' cy='187' r='3.5' fill='%23040A1C' stroke='%237EB3CC' stroke-opacity='.85'/%3E%3Ccircle cx='3088' cy='223' r='3.5' fill='%23040A1C' stroke='%237EB3CC' stroke-opacity='.85'/%3E%3Ccircle cx='2056' cy='241' r='3.5' fill='%23040A1C' stroke='%237EB3CC' stroke-opacity='.85'/%3E%3Cpath stroke='%23D4943A' stroke-width='2.2' d='M0 151H2114L2256 293H2864L3006 151H5120'/%3E%3C/svg%3E") center bottom no-repeat,
+    radial-gradient(ellipse closest-side, rgb(126 179 204 / 0.13), transparent) center / min(1300px, 100%) 100% no-repeat;
+}
+@media (max-width: 767px) {
+  .home-template .gh-header.is-classic::before {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='74' fill='none'%3E%3Cpath stroke='%237EB3CC' stroke-opacity='.42' stroke-width='1.2' d='M0 6H39.1L60.1 27H66M0 12.2H42.5L59.3 29H66M0 18.4H45.9L58.5 31H66M0 24.6H49.3L57.7 33H66M0 30.8H52.6L56.8 35H66M0 43.2H52.6L56.8 39H66M0 49.4H49.3L57.7 41H66M0 55.6H45.9L58.5 43H66M0 61.8H42.5L59.3 45H66M0 68H39.1L60.1 47H66'/%3E%3Cpath stroke='%23D4943A' stroke-width='2.2' d='M0 37H66'/%3E%3C/svg%3E") left bottom no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='74' fill='none'%3E%3Cpath stroke='%237EB3CC' stroke-opacity='.42' stroke-width='1.2' d='M66 6H26.9L5.9 27H0M66 12.2H23.5L6.7 29H0M66 18.4H20.1L7.5 31H0M66 24.6H16.7L8.3 33H0M66 30.8H13.4L9.2 35H0M66 43.2H13.4L9.2 39H0M66 49.4H16.7L8.3 41H0M66 55.6H20.1L7.5 43H0M66 61.8H23.5L6.7 45H0M66 68H26.9L5.9 47H0'/%3E%3Cpath stroke='%23D4943A' stroke-width='2.2' d='M0 37H66'/%3E%3C/svg%3E") right bottom no-repeat,
+      radial-gradient(ellipse closest-side, rgb(126 179 204 / 0.13), transparent) center / 100% 100% no-repeat;
+  }
+  .home-template .gh-header.is-classic::after {
+    content: "";
+    inset-inline: 66px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='74' fill='none'%3E%3Cpath stroke='%237EB3CC' stroke-opacity='.42' stroke-width='1.2' d='M0 27H20M0 29H20M0 31H20M0 33H20M0 35H20M0 39H20M0 41H20M0 43H20M0 45H20M0 47H20'/%3E%3Cpath stroke='%23D4943A' stroke-width='2.2' d='M0 37H20'/%3E%3C/svg%3E") left bottom repeat-x;
+  }
+}
+/* The signup error prints below the form, where the lines now run. */
+.home-template .gh-header.is-classic [data-members-error]:not(:empty) {
+  padding-block: 2px;
+  margin-top: 8px;
+  background: var(--color-bg);
+}
+
 /* Keyboard focus on the header Search and Menu buttons (Brett, 2026-12-25,
    decision D). Source leaves .gh-icon-button with no visible focus indicator,
    which fails WCAG 2.4.7; the brand system sets AA as the floor. Same ring this
