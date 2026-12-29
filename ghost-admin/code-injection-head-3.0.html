@@ -582,6 +582,22 @@ a { color: var(--color-accent-primary); }
   background: var(--color-bg);
 }
 
+/* About page photo (Brett, 2026-12-29). A bright rectangle stood out on the
+   navy page, so its edges fade into the background. Display only: the image
+   file is untouched. The face sits in the part that never fades. */
+.page-about .gh-content .kg-image-card:first-of-type img {
+  --fade-x: linear-gradient(to right, transparent, rgb(4 10 28 / 0.35) 14%, #040A1C 36%, #040A1C 64%, rgb(4 10 28 / 0.35) 86%, transparent);
+  --fade-y: linear-gradient(to bottom, transparent, #040A1C 16%, #040A1C 52%, rgb(4 10 28 / 0.4) 80%, transparent);
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  object-position: 50% 0;
+  -webkit-mask-image: var(--fade-x), var(--fade-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade-x), var(--fade-y);
+  mask-composite: intersect;
+}
+
 /* Keyboard focus on the header Search and Menu buttons (Brett, 2026-12-25,
    decision D). Source leaves .gh-icon-button with no visible focus indicator,
    which fails WCAG 2.4.7; the brand system sets AA as the floor. Same ring this
