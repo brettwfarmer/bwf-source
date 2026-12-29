@@ -32,7 +32,7 @@ git diff upstream/main --stat -- . ':!CLAUDE.md' ':!README.md' ':!.gitignore' ':
   history and shows how the brand evolved. Do not propose removing it again. The test site checker prints
   a NOTE listing those 20 on every run; that NOTE is expected and is not a regression. The same line in a
   NEW article, or anywhere in the theme or injection, still is.
-- **The two arc cards are gated.** "Architecture That Persuades" and "Who Pays for Clarity" render only when their tag holds at least 3 published posts (via `{{#get}}` count in the partial). Keep the gate even though both arcs currently satisfy it; it is the correct behavior for future arcs.
+- **The two arc cards are gated.** "Architecture That Persuades" and "Who Pays for Clarity" render only when their tag holds at least 3 published posts (via `{{#get}}` count in the partial). Keep the gate even though both arcs currently satisfy it; it is the correct behavior for future arcs. One exception: "What the Owner Owns", the current series, shows from launch with one article so the newest work has a card.
 - **Never pure white (#FFFFFF) or pure black (#000000)** anywhere in any styling you do touch. Text on dark uses `#E8E6E0`; darkest value is `#040A1C`.
 - `npx gscan .` must pass clean for Ghost 6.x before any release zip is built.
 

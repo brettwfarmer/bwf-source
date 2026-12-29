@@ -5,7 +5,7 @@ from api import Ghost
 
 SERIES = ["operational-learning", "data-done-right", "across-the-divide",
           "real-talk-to-real-results", "architecture-that-persuades", "who-pays-for-clarity",
-          "decision-system"]
+          "decision-system", "what-the-owner-owns"]
 RETIRED = [r"Real Talk\. Real Strategy", r"Down to the Hardware", "#" + "4A8A7A"]
 
 a = argparse.ArgumentParser(); a.add_argument("--port", default="2368"); a = a.parse_args()
@@ -68,8 +68,11 @@ check(any("/start-here-" in u for u in menu) and not any("/resources/" in u for 
 # posts. Two earlier attempts at that filter left the block missing from the whole
 # site while every check here still passed, so it is checked explicitly now.
 tagged = g.call("GET", "posts/?limit=100&filter=status:published&fields=slug&include=tags")["posts"]
+lead = [p["tags"][0]["slug"] for p in tagged if p.get("tags")]
+# A series with one article has nothing more to read, so test one with several.
 sample = next((p for p in tagged
-               if p.get("tags") and p["tags"][0]["slug"] in SERIES), None)
+               if p.get("tags") and p["tags"][0]["slug"] in SERIES
+               and lead.count(p["tags"][0]["slug"]) > 1), None)
 if sample is None:
     check(False, "found a published post in a series to test Read more against")
 else:
