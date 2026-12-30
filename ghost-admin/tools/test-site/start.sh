@@ -2,6 +2,7 @@
 # Build this theme and run it in a private Ghost on this computer.
 #
 #   ./start.sh /path/to/ghost-content-export.json
+#   BWF_LAUNCH_COPY=1 ./start.sh EXPORT   # only for an export from before 2026-12-29
 #
 # Installs into ~/bwf-test-site (override with BWF_TEST_DIR), serves
 # http://localhost:2368, and never contacts the live site's admin.
@@ -74,7 +75,9 @@ curl -sf -o /dev/null --noproxy '*' "http://localhost:$PORT/" || { echo "Ghost d
 
 # 4. Content, theme, routes, styles, settings. Then the checks.
 python3 "$HERE/configure.py" --port "$PORT" --zip "$ZIP" ${EXPORT:+--export "$EXPORT"}
-COPY_OK=1; [ -n "$EXPORT" ] && { python3 "$HERE/apply_copy.py" --port "$PORT" || COPY_OK=0; }
+# The launch copy is already in every export made since the 2026-12-29 launch.
+# Loading it again would hide newer edits, so it is off unless asked for.
+COPY_OK=1; [ -n "$EXPORT" ] && [ "${BWF_LAUNCH_COPY:-0}" = 1 ] && { python3 "$HERE/apply_copy.py" --port "$PORT" || COPY_OK=0; }
 python3 "$HERE/check.py" --port "$PORT"
 [ "$COPY_OK" = 1 ] || { echo "The approved copy did not load correctly. See FAIL above."; exit 1; }
 echo
