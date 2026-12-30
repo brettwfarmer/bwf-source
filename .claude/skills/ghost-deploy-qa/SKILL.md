@@ -70,7 +70,9 @@ zip -r "bwf-source-${VERSION}.zip" . -x "node_modules/*" ".git/*" ".claude/*" "g
 
 The zip must NOT contain: node_modules, .git, .claude, ghost-admin, routes.yaml, or any Code Injection file. Verify by listing the zip before handing it over.
 
-## 4. Stage (Brett performs in Ghost Admin; guide, do not do)
+## 4. Stage (after Brett says "go")
+
+Who does what is in `CLAUDE.md`, Working conventions: Claude makes the change in Ghost Admin while Brett is signed in, and Brett chooses the theme file. Stop here if there is no "go" for this release.
 
 1. Ghost Admin > Settings > Design & branding > Change theme > Upload theme. Upload the zip. **Do not activate.**
 2. Use the preview link on the uploaded theme to review before activation.
