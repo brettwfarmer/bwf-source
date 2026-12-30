@@ -64,6 +64,9 @@ defects, so report them as settled or not at all.
 ## Working conventions
 
 - US English spelling everywhere.
+- **The site launched on 2026-12-29 on theme 1.4.3.** The live site is the correct version of all wording outside the theme. Read it before proposing a change, and never reload `approved-copy.json` over it. This repository is the correct version of the theme, styles, and routes.
+- **Before replacing the live header code or routes,** save the live copy and compare it with the last released version here. A difference means someone edited it by hand; ask Brett before overwriting it.
+- **This repository is public.** Keep positioning notes, employer details, and unpublished plans out of it. Settled decisions about wording and layout are kept in Brett's private project; if you cannot read them, ask Brett before changing a visible choice.
 - **Every code change goes through a pull request.** Branch, commit, push, open the PR, never push to `main` directly. (Brett, 2026-12-25; replaces the earlier rule against pushing.)
 - **Minor PRs: merge and close them yourself** once every check passes. Minor means repo docs, reference copies, tooling, or a fix that restores something Brett already approved.
 - **Major PRs: leave open and ask Brett.** Major means a visible change he has not approved (design, copy, layout), a theme file beyond the four, any change to a public address, an upstream sync that conflicts outside `package.json` and `README.md` or moves to a new minor version, a failing check, or anything you are unsure about.

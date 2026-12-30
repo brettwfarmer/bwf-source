@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Load the approved website copy into the LIVE site. Run by Brett, once.
+"""Put the pre-launch text back on the LIVE site. Run by Brett.
 
-    ./load_live_copy.py                     # shows every change, then asks
+The load itself was done once, at the 2026-12-29 launch, and is now turned off:
+running it again would overwrite newer edits made in Ghost Admin.
+
     ./load_live_copy.py --restore FILE      # puts the saved old text back
 
 WRITES TO THE LIVE SITE, as a one-time exception Brett approved on 2026-12-25.
-Run it after the theme and routes are live and the test site is approved.
+Restoring also replaces any edits made to those fields since the launch.
 
 - Asks for the Admin API URL and key each time. The key is never shown, saved,
   or accepted as an argument. Delete the Ghost integration afterward.
@@ -65,6 +67,9 @@ def show(c, fields, before):
 
 a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 a.add_argument("--restore", metavar="FILE"); a = a.parse_args()
+if not a.restore:
+    raise SystemExit("The launch copy was loaded on 2026-12-29. Loading it again would overwrite newer edits. "
+                     "Edit wording in Ghost Admin. To put the old text back, use --restore FILE.")
 
 base = (input(f"Admin API URL [{DEFAULT}]: ").strip() or DEFAULT).rstrip("/")
 if not re.match(r"https://[^/]+$|http://localhost:\d+$", base):
